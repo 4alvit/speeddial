@@ -17,14 +17,14 @@ concurrency:
 
 jobs:
   scope:
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@04d1a895fac608e5c972e49b127a1a792d7ad725 # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/change-scope.yml@1efa7769a26634ba217d791479e8044799231a36 # main
     with:
       force-full: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
       documentation-paths: '["wiki/API.md","wiki/Architecture.md","wiki/Configuration.md","wiki/Home.md","wiki/Localization.md","wiki/Operations.md","wiki/Process-and-Results.ar.md","wiki/Process-and-Results.bn.md","wiki/Process-and-Results.cs.md","wiki/Process-and-Results.de.md","wiki/Process-and-Results.es.md","wiki/Process-and-Results.fa.md","wiki/Process-and-Results.fr.md","wiki/Process-and-Results.he.md","wiki/Process-and-Results.hi.md","wiki/Process-and-Results.id.md","wiki/Process-and-Results.it.md","wiki/Process-and-Results.ja.md","wiki/Process-and-Results.ko.md","wiki/Process-and-Results.md","wiki/Process-and-Results.nl.md","wiki/Process-and-Results.pl.md","wiki/Process-and-Results.pt.md","wiki/Process-and-Results.ru.md","wiki/Process-and-Results.th.md","wiki/Process-and-Results.tr.md","wiki/Process-and-Results.uk.md","wiki/Process-and-Results.vi.md","wiki/Process-and-Results.zh-Hans.md","wiki/Process-and-Results.zh-Hant.md","wiki/Troubleshooting.md","wiki/User-Guide.md","README.ru.md","README.de.md","README.fr.md","README.es.md"]'
   browser-compatibility:
     needs: scope
     if: ${{ needs.scope.outputs.run != 'false' || needs.scope.outputs.reason != 'documentation-only' }}
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/typescript-ci.yml@1c7ae0892d4d34437fc0e094062f7e30b4f2ea1d # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/typescript-ci.yml@1efa7769a26634ba217d791479e8044799231a36 # main
     with:
       node-version: '24'
       run-node-ci: false
