@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "0047a13b5eb79dfa770e31070a83e9696ddd36d1"
+PIN = "1efa7769a26634ba217d791479e8044799231a36"
 TOOLKIT = "victron-venus/venus-os-ci-toolkit/.github/workflows/"
 AUTHORS = '["4alvit","californiantiramisu","dependabot[bot]","renovate[bot]"]'
 MODE = "(vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s')"
@@ -28,12 +28,12 @@ CI_RUNNER = (
     "${{ fromJSON(" + MODE + " && " + TRUSTED_EVENT + " && "
     "(vars.CI_RUNNER_LABELS || '[]') || '[\"ubuntu-latest\"]') }}"
 )
-BROWSER_PIN = "1c7ae0892d4d34437fc0e094062f7e30b4f2ea1d"
+BROWSER_PIN = "1efa7769a26634ba217d791479e8044799231a36"
 BROWSER_MATRIX = (
     "${{ " + MODE + " && " + TRUSTED_EVENT
     + " && '.github/browser-compatibility-linux.json' || '.github/browser-compatibility.json' }}"
 )
-SCOPE_PIN = '04d1a895fac608e5c972e49b127a1a792d7ad725'
+SCOPE_PIN = '1efa7769a26634ba217d791479e8044799231a36'
 SCOPE_PATHS = '["wiki/API.md","wiki/Architecture.md","wiki/Configuration.md","wiki/Home.md","wiki/Localization.md","wiki/Operations.md","wiki/Process-and-Results.ar.md","wiki/Process-and-Results.bn.md","wiki/Process-and-Results.cs.md","wiki/Process-and-Results.de.md","wiki/Process-and-Results.es.md","wiki/Process-and-Results.fa.md","wiki/Process-and-Results.fr.md","wiki/Process-and-Results.he.md","wiki/Process-and-Results.hi.md","wiki/Process-and-Results.id.md","wiki/Process-and-Results.it.md","wiki/Process-and-Results.ja.md","wiki/Process-and-Results.ko.md","wiki/Process-and-Results.md","wiki/Process-and-Results.nl.md","wiki/Process-and-Results.pl.md","wiki/Process-and-Results.pt.md","wiki/Process-and-Results.ru.md","wiki/Process-and-Results.th.md","wiki/Process-and-Results.tr.md","wiki/Process-and-Results.uk.md","wiki/Process-and-Results.vi.md","wiki/Process-and-Results.zh-Hans.md","wiki/Process-and-Results.zh-Hant.md","wiki/Troubleshooting.md","wiki/User-Guide.md","README.ru.md","README.de.md","README.fr.md","README.es.md"]'
 SCOPE_FORCE = "${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}"
 SCOPE_RUN = "${{ needs.scope.outputs.run != 'false' || needs.scope.outputs.reason != 'documentation-only' }}"
