@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = "1efa7769a26634ba217d791479e8044799231a36"
+PIN = "3fda993253a0beafb8310bf2dc9f7065be05e48e"
 TOOLKIT = "victron-venus/venus-os-ci-toolkit/.github/workflows/"
 AUTHORS = '["4alvit","californiantiramisu","dependabot[bot]","renovate[bot]"]'
 MODE = "(vars.CI_RUNNER_MODE == 'self-hosted' || vars.CI_RUNNER_MODE == 'k3s')"
